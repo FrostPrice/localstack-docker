@@ -1,0 +1,13 @@
+services:
+  localstack:
+    container_name: "${LOCALSTACK_DOCKER_NAME-localstack-main}"
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    volumes:
+      - "./config/s3/init.py:/etc/localstack/init/ready.d/init-s3.py"
+      - "${LOCALSTACK_VOLUME_DIR:-localstack_data}:/var/lib/localstack"
+
+volumes:
+  localstack_data:
+    driver: local
