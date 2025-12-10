@@ -4,6 +4,8 @@ services:
     image: localstack/localstack:latest
     ports:
       - "4566:4566"
+    env_file:
+      - .envrc
     volumes:
       - "./config/s3/init.py:/etc/localstack/init/ready.d/init-s3.py"
       - "${LOCALSTACK_VOLUME_DIR:-localstack_data}:/var/lib/localstack"
